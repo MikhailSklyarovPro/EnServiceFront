@@ -1,24 +1,29 @@
 /* Базовык стили */
 :root {
     /* Цвета */
-    --color-black: #212121;
-    --color-graphite: #414042;
-    --color-orange: #F04923;
-    --color-orange-hover: #FFA692;
     --color-green: #00504E;
-    --color-grey: #F0F0F0;
-    --color-text-grey: #a3a3a3;
-    --color-grey-secondary: #D9D9D9;
     --color-white: #FFF;
-    --color-blue-light: #eaf3f9;
-    --color-blue: #DAF4FF;
-    --color-btn-hover: #D2C4BB;
+    --color-text-black: #1E1E1E;
+    --color-text-grey: #86878A;
+    --color--light-gray: #E6E7E8;
+    --color--dark-gray: #414042;
+    --color--border: #BDBFC6;
+    --color-orange: #F04923;
+    --color-pale-blue: #DAF4FF;
+    --color-not-active: #C3D6E0;
+    --color-map-active: rgba(162, 191, 206, 0.30);
+    --color-blue-gray: #77A0B6;
 
     /* Шрифты */
-    --font-family-primary: "Geologica", Arial, serif;
     --font-family-default: "Geologica", Arial, sans-serif;
-    --font-family-mono: "Red Hat Mono", monospace;
-    --font-family-secondary: "Roboto", sans-serif;
+}
+
+@font-face {
+    font-family: 'Geologica';
+    src: url('../../fonts/Geologica-VariableFont_CRSV\,SHRP\,slnt\,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
 }
 
 
@@ -45,7 +50,6 @@ body {
     padding: 0;
     position: relative;
     min-height: 100vh;
-    font-family: var(--font-family-default);
     overflow-x: hidden;
 }
 
