@@ -6,6 +6,7 @@
     --color-text-black: #1E1E1E;
     --color-text-grey: #86878A;
     --color--light-gray: #E6E7E8;
+    --color--background-gray: #F0F0F0;
     --color--dark-gray: #414042;
     --color--border: #BDBFC6;
     --color-orange: #F04923;
@@ -44,13 +45,16 @@ html {
 }
 
 body {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
     margin: 0;
     padding: 0;
     position: relative;
     min-height: 100vh;
     overflow-x: hidden;
+    font-weight: 300;
+    color: var(--color-text-black);
+    user-select: none;
 }
 
 h1,
@@ -90,8 +94,7 @@ button {
     overflow: hidden;
 }
 
-a,
-a:-webkit-any-link {
+a {
     text-decoration: none;
     color: inherit;
     outline: none;

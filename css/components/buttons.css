@@ -1,0 +1,30 @@
+.link {
+    text-decoration: underline;
+    text-underline-position: from-font;
+    transition: all 300ms ease;
+}
+
+.link--orange {
+    transition: all 300ms ease;
+    color: var(--color-orange);
+}
+
+.link--orange:active {
+    opacity: 0.7;
+}
+
+.link:active {
+    color: var(--color-orange);
+    text-decoration-color: var(--color-orange);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .link:hover {
+        color: var(--color-orange);
+        text-decoration-color: var(--color-orange);
+    }
+
+    .link--orange:hover {
+        opacity: 0.7;
+    }
+}
