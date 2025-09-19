@@ -67,6 +67,7 @@ th,
 td,
 input,
 label,
+menu,
 textarea {
     margin: 0;
     padding: 0;
@@ -89,7 +90,9 @@ button {
     overflow: hidden;
 }
 
-a {
-    text-decoration-line: none;
+a,
+a:-webkit-any-link {
+    text-decoration: none;
     color: inherit;
+    outline: none;
 }
