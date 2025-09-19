@@ -4,30 +4,35 @@
 h1 {
     font-size: clamp(2.875rem, 1.3580rem + 6.4725vw, 9.125rem);
     line-height: clamp(2.875rem, 1.3580rem + 6.4725vw, 9.125rem);
+    font-weight: 400;
 }
 
 /* size: 86px-36px line-height: 96x-40px */
 h2 {
     font-size: clamp(2.25rem, 1.4915rem + 3.2362vw, 5.375rem);
     line-height: clamp(2.5rem, 1.6505rem + 3.6246vw, 6rem);
+    font-weight: 400;
 }
 
 /* size: 56px-26px line-height: 66px-30px */
 h3 {
     font-size: clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
     line-height: clamp(2.2rem, 1.7328rem + 1.9935vw, 4.125rem);
+    font-weight: 400;
 }
 
 /* size: 26px-24px line-height: 36px-30px */
 h4 {
     font-size: clamp(1.5rem, 1.4697rem + 0.1294vw, 1.625rem);
     line-height: clamp(1.875rem, 1.7840rem + 0.3883vw, 2.25rem);
+    font-weight: 400;
 }
 
 /* size: 24px-20px line-height: 32px-26px */
 h5 {
     font-size: clamp(1.25rem, 1.1893rem + 0.2589vw, 1.5rem);
     line-height: clamp(1.625rem, 1.5340rem + 0.3883vw, 2rem);
+    font-weight: 400;
 }
 
 /* size: 24px-18px line-height: 32px-24px  */
