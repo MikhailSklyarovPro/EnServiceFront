@@ -96,3 +96,57 @@ document.addEventListener('DOMContentLoaded', function () {
 	// Проверяем при загрузке страницы (если элемент уже в области видимости)
 	checkAndStartAnimation()
 })
+
+//Анимация появления аватарок
+document.addEventListener('DOMContentLoaded', function () {
+	const specialistsElement = document.querySelector('.specialists')
+	const avatars = document.querySelectorAll('.wrapper-specialists__avatars img')
+
+	let animationTriggered = false
+
+	// Функция для расчета задержек анимации
+	function setupAvatarAnimations() {
+		const avatarsCount = avatars.length
+
+		// Устанавливаем задержки для каждого аватара с шагом 0.1 секунды
+		avatars.forEach((avatar, index) => {
+			const delay = 0.1 * index
+			avatar.style.transitionDelay = `${delay}s`
+		})
+	}
+
+	// Функция для запуска анимации
+	function startAnimation() {
+		if (animationTriggered) return
+
+		// Сначала делаем блок видимым
+		specialistsElement.classList.add('visible')
+
+		specialistsElement.classList.add('animate')
+		animationTriggered = true
+	}
+
+	// Настройка Intersection Observer для отслеживания 10% видимости
+	const observer = new IntersectionObserver(
+		entries => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting && !animationTriggered) {
+					// Запускаем анимацию, когда видно 10% элемента
+					const intersectionRatio = entry.intersectionRatio
+					if (intersectionRatio >= 0.1) {
+						startAnimation()
+						observer.unobserve(entry.target)
+					}
+				}
+			})
+		},
+		{
+			threshold: [0.9], // Срабатывает, когда 10% элемента видно
+		}
+	)
+
+	// Инициализация
+	setupAvatarAnimations()
+	observer.observe(specialistsElement)
+})
+//Анимация плавного заполнения текстом при скролле

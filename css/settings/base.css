@@ -5,11 +5,12 @@
     --color-white: #FFF;
     --color-text-black: #1E1E1E;
     --color-text-grey: #86878A;
-    --color--light-gray: #E6E7E8;
-    --color--background-gray: #F0F0F0;
-    --color--dark-gray: #414042;
-    --color--border: #BDBFC6;
+    --color-light-gray: #E6E7E8;
+    --color-background-gray: #F0F0F0;
+    --color-dark-gray: #414042;
+    --color-border: #BDBFC6;
     --color-orange: #F04923;
+    --color-error: #ff6363;
     --color-pale-blue: #DAF4FF;
     --color-not-active: #C3D6E0;
     --color-map-active: rgba(162, 191, 206, 0.30);
@@ -76,7 +77,8 @@ td,
 input,
 label,
 menu,
-textarea {
+textarea,
+pre {
     margin: 0;
     padding: 0;
     font-family: var(--font-family-default);

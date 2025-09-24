@@ -1,3 +1,4 @@
+/* ================== Главный экран ================== */
 .main-screen {
     display: flex;
     flex-direction: column;
@@ -24,7 +25,7 @@
 
 .dividing-line {
     height: 1px;
-    background-color: var(--color--border);
+    background-color: var(--color-border);
 }
 
 .we-in-numbers {
@@ -53,6 +54,269 @@
     color: var(--color-text-grey);
 }
 
+
+
+
+
+/* ================== Миссия ================== */
+.mission {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 0 136px 0 136px - 0 26px 0 26px */
+    margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+    /* 1000px - 492px */
+    height: clamp(30.75rem, 23.0437rem + 32.8803vw, 62.5rem);
+    text-align: center;
+}
+
+
+
+
+/* ================== Карьера ==================*/
+.career {
+    display: flex;
+    flex-direction: column;
+    /* 56px - 26px */
+    gap: clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+}
+
+.career-title {
+    /* 0 136px 0 136px - 0 26px 0 26px */
+    margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+}
+
+.career-content {
+    display: flex;
+    flex-direction: column;
+    /* 96px - 26px */
+    gap: clamp(1.625rem, 0.5631rem + 4.5307vw, 6rem);
+}
+
+.wrapper-specialists {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.wrapper-specialists__description {
+    max-width: 560px;
+}
+
+.specialists {
+    display: flex;
+    align-items: center;
+    /* 36px - 16px */
+    gap: clamp(1rem, 0.6966rem + 1.2945vw, 2.25rem);
+    background-color: var(--color-pale-blue);
+    border-radius: 16px;
+    /* 36px 46px - 26px 20px */
+    padding: clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1.25rem, 0.8556rem + 1.6828vw, 2.875rem);
+    /* 46px 50px - 26px 30px */
+    clip-path: polygon(0px 0px, calc(100% - clamp(1.625rem, 1.3216rem + 1.2945vw, 2.875rem)) 0px, 100% clamp(1.875rem, 1.5716rem + 1.2945vw, 3.125rem), 100% 100%, 0px 100%);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.specialists.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.career-info {
+    display: flex;
+    flex-direction: column;
+    /* 46px - 26px */
+    gap: clamp(1.625rem, 1.3216rem + 1.2945vw, 2.875rem);
+    /* 0 136px 0 136px - 0 26px 0 26px */
+    margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+}
+
+.specialists__fact {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.specialists__fact span {
+    word-break: auto-phrase;
+    /* 154px - 142px */
+    width: clamp(8.875rem, 8.6930rem + 0.7767vw, 9.625rem);
+    color: var(--color-text-grey);
+}
+
+.wrapper-specialists__avatars {
+    display: flex;
+    position: relative;
+    /* 80px-60px */
+    height: clamp(3.75rem, 3.4466rem + 1.2945vw, 5rem);
+    width: 100%;
+    overflow: hidden;
+}
+
+.wrapper-specialists__avatars img {
+    /* 80px-60px */
+    width: clamp(3.75rem, 3.4466rem + 1.2945vw, 5rem);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-white);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateX(-100px) scale(0.8);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+.specialists.animate .wrapper-specialists__avatars img {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+
+.specialists .wrapper-specialists__avatars img:not(:first-child) {
+    /* -30px - -24px */
+    margin-left: clamp(-1.5rem, -1.4090rem - 0.3883vw, -1.875rem);
+}
+
+
+.career-advantages {
+    display: flex;
+    /* 24px - 16px */
+    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+}
+
+.advantage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.advantage svg {
+    /*  50px - 40px */
+    height: clamp(2.5rem, 2.3483rem + 0.6472vw, 3.125rem);
+    width: clamp(2.5rem, 2.3483rem + 0.6472vw, 3.125rem);
+    flex-shrink: 0;
+}
+
+.advantage-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 280px;
+}
+
+.career-card,
+.career-card--error,
+.career-card--success {
+    display: flex;
+    justify-content: space-between;
+    gap: 36px;
+    background-color: var(--color-green);
+    /* 56px 56px - 36px 26px */
+    padding: clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+    clip-path: polygon(0px 0px,
+            calc(100% - clamp(1.625rem, 1.3216rem + 1.2945vw, 2.875rem)) 0px,
+            100% clamp(1.875rem, 1.5716rem + 1.2945vw, 3.125rem),
+            100% 100%,
+            clamp(1.625rem, 1.3216rem + 1.2945vw, 2.875rem) 100%,
+            0px calc(100% - clamp(1.875rem, 1.5716rem + 1.2945vw, 3.125rem)));
+    border-radius: 16px;
+    /* 0 136px 146px 136px - 0 26px 46px 26px */
+    margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) clamp(2.875rem, 1.3580rem + 6.4725vw, 9.125rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+    transition: all 300ms ease;
+}
+
+.career-card--error .career-card__info,
+.career-card--success .career-card__info {
+    /* 56px 0 56px 56px - 36px 0 36px 26px */
+    padding: clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) 0 clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+    max-width: 70%;
+}
+
+.career-card--error,
+.career-card--success {
+    position: relative;
+    display: none;
+    padding: 0;
+}
+
+.career-card--error .career-card-background {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-height: 360px;
+    max-width: 530px;
+    width: 40%;
+}
+
+.career-card--success .career-card-background {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    width: 25%;
+    min-width: 200px;
+    max-width: 400px;
+}
+
+.career-card__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 5;
+    /* 24px - 16px */
+    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+}
+
+.career-card__title {
+    display: flex;
+    flex-direction: column;
+    /* 24px - 16px */
+    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+    color: var(--color-white);
+}
+
+.career-card__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--color-white);
+}
+
+.career-card__label {
+    opacity: 0.6;
+}
+
+.career-card__send-file {
+    display: flex;
+    flex-direction: column;
+    flex: 4;
+    gap: 26px;
+    cursor: pointer;
+}
+
+.career-card__controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /*24px - 8px;*/
+    gap: clamp(0.5rem, 0.2573rem + 1.0356vw, 1.5rem);
+}
+
+.career-card__btn-send {
+    flex: 1;
+    width: 100%;
+}
+
+.career-card__controls span {
+    flex: 2;
+    color: var(--color-white);
+}
+
 @media (max-width:744px) {
     .fact {
         flex-direction: column;
@@ -62,8 +326,58 @@
     .title-page {
         flex-direction: column;
     }
+
+    .specialists {
+        flex-wrap: wrap
+    }
+
+    .career-card__controls {
+        flex-direction: column-reverse;
+    }
+
+    .career-card__controls span {
+        text-align: center;
+    }
+
+    .career-card {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .career-card--success .career-card-background {
+        position: relative;
+        width: auto;
+        min-width: auto;
+        max-width: 320px;
+        width: 80%;
+        align-self: center;
+    }
+
+    .career-card--error .career-card-background {
+        position: relative;
+        max-width: none;
+        max-height: none;
+        width: 100%;
+    }
+
+    .career-card--error .career-card__info,
+    .career-card--success .career-card__info {
+        max-width: none;
+        width: 100%;
+        /* 56px 56px 0 56px - 36px 26px 0 26px */
+        padding: clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem) 0 clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+    }
+
+    .career-card--error,
+    .career-card--success {
+        flex-direction: column;
+
+    }
 }
 
-.swipable-container {
-    overflow: auto
+@media (max-width:1200px) {
+
+    .career-card {
+        flex-direction: column;
+    }
 }

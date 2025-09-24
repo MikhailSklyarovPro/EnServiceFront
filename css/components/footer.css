@@ -5,7 +5,7 @@
     gap: 46px;
     /* 66px 136px 55px 136px - 46px 26px 46px 26px */
     padding: clamp(2.875rem, 2.5716rem + 1.2945vw, 4.125rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) clamp(2.875rem, 2.7383rem + 0.5830vw, 3.438rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
-    background-color: var(--color--background-gray);
+    background-color: var(--color-background-gray);
 }
 
 .wrapper-logo {
