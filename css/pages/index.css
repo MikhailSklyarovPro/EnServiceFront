@@ -74,6 +74,156 @@
 
 
 
+
+/* ================== Сферы бизнеса ==================*/
+.service-areas {
+    display: flex;
+    flex-direction: column;
+    /* 56px - 26px */
+    gap: clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+    /* 146px 136px 146px 136px - 66px 26px 66px 26px */
+    margin: clamp(4.125rem, 0.9617rem + 6.8027vw, 9.125rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+}
+
+.service-areas__title {
+    max-width: 900px;
+}
+
+.service-areas__wrapper-cards {
+    display: flex;
+    /* 24px - 16px */
+    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+}
+
+.service-areas__card--fixed {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    /* 360px - 267px */
+    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 442px - 328px */
+    height: clamp(20.5rem, 18.7706rem + 7.3786vw, 27.625rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--color-orange);
+    border-radius: 16px;
+    /* 36px 26px - 26px 16px */
+    padding: clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1rem, 0.8483rem + 0.6472vw, 1.625rem);
+    color: var(--color-white);
+    /* 30px - 24px*/
+    clip-path: polygon(0px 0px, calc(100% - clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem)) 0px, 100% clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem), 100% 100%, 0px 100%);
+    flex-shrink: 0;
+}
+
+.service-areas__card--swipable {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    /* 360px - 267px */
+    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 442px - 328px */
+    height: clamp(20.5rem, 18.7706rem + 7.3786vw, 27.625rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--color-orange);
+    border-radius: 16px;
+    /* 36px 26px - 26px 16px */
+    padding: clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1rem, 0.8483rem + 0.6472vw, 1.625rem);
+    color: var(--color-white);
+    /* 30px - 24px*/
+    clip-path: polygon(0px 0px, calc(100% - clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem)) 0px, 100% clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem), 100% 100%, 0px 100%);
+    flex-shrink: 0;
+}
+
+.arrow__animate--fixed {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    animation: pulse-fixed 3s infinite;
+}
+
+.arrow__animate--swipable {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    animation: pulse-swipable 3s infinite;
+}
+
+.service-areas__wrapper-cards {
+    display: flex;
+    overflow: hidden;
+    /* 24px - 16px */
+    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+}
+
+.service-areas__cards {
+    display: flex;
+    /* 24px - 16px */
+    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+    overflow: hidden;
+}
+
+.service-area__btn-next {
+    flex-shrink: 0;
+    /* 115px - 87px */
+    width: clamp(5.438rem, 5.0132rem + 1.8123vw, 7.188rem);
+    /* 246px - 186px */
+    height: clamp(11.625rem, 10.7148rem + 3.8835vw, 15.375rem);
+    cursor: pointer;
+    fill: var(--color-white);
+}
+
+.service-area__btn-next path {
+    transition: all 300ms ease, transform 1s ease;
+}
+
+.service-area__card {
+    /* 360px - 267px */
+    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 442px - 328px */
+    height: clamp(20.5rem, 18.7706rem + 7.3786vw, 27.625rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background-color: var(--color-light-gray);
+    border-radius: 16px;
+    /* 30px - 24px*/
+    clip-path: polygon(0px 0px, 100% 0px, 100% calc(100% - clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem)), calc(100% - clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem)) 100%, 0px 100%);
+}
+
+.service-area__card img {
+    /* 360px - 267px */
+    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 246px - 182px */
+    height: clamp(11.375rem, 10.4041rem + 4.1424vw, 15.375rem);
+    object-fit: cover;
+}
+
+.service-area__card h5 {
+    /* 36px 40px 36px 16px - 26px 16px 26px 16px*/
+    padding: clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1rem, 0.6359rem + 1.5534vw, 2.5rem) clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) 16px;
+}
+
+.count-areas {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.625rem, 0.5643rem + 0.2589vw, 0.875rem);
+}
+
+.count-areas span {
+    opacity: 0.8;
+}
+
+
+
+
 /* ================== Карьера ==================*/
 .career {
     display: flex;
@@ -317,6 +467,35 @@
     color: var(--color-white);
 }
 
+
+.service-area__btn-next:active {
+    fill: var(--color-orange);
+}
+
+.service-area__btn-next:active .service-area__btn-next__border {
+    stroke: transparent;
+}
+
+.service-area__btn-next:active .service-area__btn-next__arrow {
+    fill: var(--color-white);
+    transform: translateX(16px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-area__btn-next:hover {
+        fill: var(--color-orange);
+    }
+
+    .service-area__btn-next:hover .service-area__btn-next__border {
+        stroke: transparent;
+    }
+
+    .service-area__btn-next:hover .service-area__btn-next__arrow {
+        fill: var(--color-white);
+        transform: translateX(16px);
+    }
+}
+
 @media (max-width:744px) {
     .fact {
         flex-direction: column;
@@ -375,9 +554,54 @@
     }
 }
 
-@media (max-width:1200px) {
+@media (max-width:900px) {
+    .service-area__btn-next {
+        display: none;
+    }
 
+    .service-areas__card--fixed {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+    }
+
+    .service-areas__card--swipable {
+        position: relative;
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@media (max-width:1200px) {
     .career-card {
         flex-direction: column;
+    }
+}
+
+@keyframes pulse-swipable {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-fixed {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
     }
 }
