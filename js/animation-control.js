@@ -149,4 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	setupAvatarAnimations()
 	observer.observe(specialistsElement)
 })
+
+//Анимация наплыва карточек при скролле
+
 //Анимация плавного заполнения текстом при скролле

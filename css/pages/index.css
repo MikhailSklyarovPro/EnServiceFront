@@ -64,13 +64,107 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    height: 100vh;
+    text-align: center;
     /* 0 136px 0 136px - 0 26px 0 26px */
     margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
-    /* 1000px - 492px */
-    height: clamp(30.75rem, 23.0437rem + 32.8803vw, 62.5rem);
-    text-align: center;
 }
 
+.mission span:nth-child(1) {
+    opacity: 1;
+}
+
+.mission span:nth-child(2) {
+    opacity: 0.8;
+}
+
+.mission span:nth-child(n+3) {
+    opacity: 0.6;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+
+
+
+/* ================== Компетенции ================== */
+.competencies {
+    display: flex;
+    flex-direction: column;
+    /* 56px - 26px */
+    gap: clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+    /* 146px - 66px */
+    margin-top: clamp(4.125rem, 0.9617rem + 6.8027vw, 9.125rem);
+}
+
+.competencies-title {
+    /* 0 136px 0 136px - 0 26px 0 26px */
+    margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+}
+
+.competencies-card {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    /* 135px - 36px */
+    gap: clamp(2.25rem, 0.7481rem + 6.4083vw, 8.438rem);
+    /* 96px 135px 76px 135px - 36px 26px 36px 26px */
+    padding: clamp(2.25rem, 1.3398rem + 3.8835vw, 6rem) clamp(1.625rem, -0.0286rem + 7.0555vw, 8.438rem) clamp(1.625rem, 0.8665rem + 3.2362vw, 4.75rem) clamp(1.625rem, -0.0286rem + 7.0555vw, 8.438rem);
+    clip-path: polygon(clamp(1.875rem, 1.4199rem + 1.9417vw, 3.75rem) 0, 100% 0, 100% 100%, 0 100%, 0 clamp(2.25rem, 1.8859rem + 1.5534vw, 3.75rem));
+    border-radius: 16px;
+    width: 100%;
+    /* 702px - 527px*/
+    height: clamp(33.938rem, 17.3763rem + 22.0822vw, 43.875rem);
+}
+
+.competencies-card--grey {
+    background-color: var(--color-light-gray)
+}
+
+.competencies-card--green {
+    background-color: var(--color-green)
+}
+
+.competencies-card--dark-grey {
+    background-color: var(--color-dark-gray)
+}
+
+.competencies-card img {
+    object-fit: cover;
+    /* 814px - 323px */
+    width: clamp(20.188rem, 12.7397rem + 31.7794vw, 50.875rem);
+    /* 530px - 309px*/
+    height: clamp(19.313rem, 15.9606rem + 14.3037vw, 33.125rem);
+    flex-shrink: 0;
+    clip-path: polygon(clamp(1.875rem, 1.4199rem + 1.9417vw, 3.75rem) 0, 100% 0, 100% 100%, 0 100%, 0 clamp(2.25rem, 1.8859rem + 1.5534vw, 3.75rem));
+    border-radius: 16px;
+    order: 2;
+}
+
+.competencies-card__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.competencies-card__info--white {
+    color: var(--color-white);
+}
+
+.competencies-card__info h3 {
+    order: 1;
+}
+
+.competencies-card__info ul {
+    display: flex;
+    flex-direction: column;
+    /* 26px - 16px */
+    gap: clamp(1rem, -0.8750rem + 2.0833vw, 1.625rem);
+    order: 3;
+}
 
 
 
@@ -575,6 +669,31 @@
 @media (max-width:1200px) {
     .career-card {
         flex-direction: column;
+    }
+
+    .competencies-card {
+        flex-direction: column;
+        gap: 0;
+        /* 812px - 674px*/
+        height: clamp(42.125rem, 38.2045rem + 16.7273vw, 50.75rem);
+    }
+
+
+    .competencies-card__info {
+        display: contents;
+    }
+
+    .competencies-card__info h3 {
+        margin-bottom: 26px;
+    }
+
+    .competencies-card__info ul {
+        align-content: flex-end;
+    }
+
+    .competencies-card img {
+        margin-bottom: 36px;
+        width: 100%;
     }
 }
 
