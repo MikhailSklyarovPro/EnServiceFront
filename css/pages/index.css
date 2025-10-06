@@ -89,6 +89,108 @@ body.no-scroll {
 
 
 
+
+/* ================== Карта ================== */
+.map {
+    position: relative;
+    width: 100%;
+    height: auto;
+    background-color: var(--color-background-gray);
+    /* 40px - 20px */
+    padding: 100px 0 clamp(1.25rem, 0.9466rem + 1.2945vw, 2.5rem) 0;
+}
+
+.map svg {
+    height: 100%;
+    width: 100%;
+}
+
+
+.map-description {
+    position: absolute;
+    top: clamp(1.25rem, 0.0971rem + 4.9191vw, 6rem);
+    right: clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+    /* 374px - 323px */
+    width: clamp(20.188rem, 19.4145rem + 3.3005vw, 23.375rem);
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    gap: 16px;
+    border-radius: 16px;
+    /* 36px - 26px */
+    padding: clamp(1.65rem, 1.5044rem + 0.6214vw, 2.25rem);
+    /* 30px - 24px*/
+    clip-path: polygon(0px 0px, calc(100% - clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem)) 0px, 100% clamp(1.25rem, 1.0983rem + 0.6472vw, 1.875rem), 100% 100%, 0px 100%);
+}
+
+.map-legend {
+    position: absolute;
+    top: clamp(1.25rem, 0.0971rem + 4.9191vw, 6rem);
+    left: clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+    height: min-content;
+    display: flex;
+    /* 24px - 10px */
+    gap: clamp(0.65rem, 0.4437rem + 0.8803vw, 1.5rem);
+}
+
+.map-legend__item {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.map__region {
+    fill: var(--color-region);
+    transition: all 300ms ease-out;
+}
+
+.map__service-region {
+    fill: var(--color-active-region);
+    cursor: pointer;
+    transition: all 300ms ease-out;
+    stroke: rgba(255, 255, 255, 0);
+}
+
+.map__service-region:hover {
+    filter: brightness(1.01);
+    stroke: var(--color-blue-gray);
+}
+
+.map-tooltip {
+    position: fixed;
+    background: var(--color-white);
+    box-shadow: 0 2px 15px 0 var(--color-region);
+    border-radius: 12px;
+    transition: all 300ms ease-out;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 100;
+    white-space: nowrap;
+    padding: 12px 20px;
+    transform: translate(-50%, -100%);
+}
+
+.map-tooltip.active {
+    opacity: 1;
+}
+
+.map-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    margin-top: -1px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--color-white) transparent transparent transparent;
+}
+
+
+
+
 /* ================== Компетенции ================== */
 .competencies {
     display: flex;
@@ -664,6 +766,12 @@ body.no-scroll {
         opacity: 1;
         visibility: visible;
     }
+
+    .map-legend {
+        flex-direction: column;
+    }
+
+    .map-description {}
 }
 
 @media (max-width:1200px) {
