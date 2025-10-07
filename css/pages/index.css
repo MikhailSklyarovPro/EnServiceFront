@@ -146,20 +146,27 @@ body.no-scroll {
     transition: all 300ms ease-out;
 }
 
-.map__service-region {
+
+.map__service-region__group path:not(.map__label) {
     fill: var(--color-active-region);
     cursor: pointer;
     transition: all 300ms ease-out;
     stroke: rgba(255, 255, 255, 0);
 }
 
-.map__service-region:hover {
+.map__service-region__group:hover path:not(.map__label) {
     filter: brightness(1.01);
     stroke: var(--color-blue-gray);
 }
 
+.map-wrapper-tooltip {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
 .map-tooltip {
-    position: fixed;
+    position: absolute;
     background: var(--color-white);
     box-shadow: 0 2px 15px 0 var(--color-region);
     border-radius: 12px;
@@ -169,7 +176,7 @@ body.no-scroll {
     z-index: 100;
     white-space: nowrap;
     padding: 12px 20px;
-    transform: translate(-50%, -100%);
+
 }
 
 .map-tooltip.active {
