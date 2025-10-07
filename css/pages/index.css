@@ -188,14 +188,13 @@ body.no-scroll {
     position: absolute;
     top: 100%;
     left: 50%;
+    left: calc(50% + var(--arrow-offset, 0px));
     margin-left: -6px;
     margin-top: -1px;
     border-width: 6px;
     border-style: solid;
     border-color: var(--color-white) transparent transparent transparent;
 }
-
-
 
 
 /* ================== Компетенции ================== */
