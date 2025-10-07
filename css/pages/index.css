@@ -100,7 +100,18 @@ body.no-scroll {
     padding: 100px 0 clamp(1.25rem, 0.9466rem + 1.2945vw, 2.5rem) 0;
 }
 
-.map svg {
+.map__wrpper-svg {
+    height: 100%;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.map__wrpper-svg::-webkit-scrollbar {
+    display: none;
+}
+
+.map__svg {
+    min-width: 1000px;
     height: 100%;
     width: 100%;
 }
@@ -756,6 +767,16 @@ body.no-scroll {
     }
 }
 
+
+
+@media (max-width:744px) {
+    .map-description {
+        position: static;
+        margin: clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
+
+    }
+}
+
 @media (max-width:900px) {
     .service-area__btn-next {
         display: none;
@@ -776,8 +797,6 @@ body.no-scroll {
     .map-legend {
         flex-direction: column;
     }
-
-    .map-description {}
 }
 
 @media (max-width:1200px) {
