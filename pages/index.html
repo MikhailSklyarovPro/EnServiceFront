@@ -136,14 +136,14 @@
 			<!-- Карта  -->
 			<section class="map fade-in">
 				<div class="map-legend">
-					<div class="map-legend__item">
+					<div class="map-legend__item fade-in delay-2">
 						<svg width="18" height="26" viewBox="0 0 18 26" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M9.328 0C-3.6134 0 -2.04055 14.338 7.63434 24.628C8.37281 25.4134 9.61517 25.4025 10.3445 24.6086C20.2939 13.7787 21.1483 0 9.328 0Z" fill="#F04923" />
 							<circle cx="9" cy="9" r="5" fill="white" />
 						</svg>
 						<span class="body-text">Офисы компании</span>
 					</div>
-					<div class="map-legend__item">
+					<div class="map-legend__item fade-in delay-3">
 						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<circle cx="8" cy="8" r="7.5" fill="#C3D6E0" stroke="#77A0B6" />
 						</svg>
@@ -881,7 +881,8 @@
 						</defs>
 					</svg>
 				</div>
-				<div class="map-description">
+
+				<div class="map-description fade-in delay-4">
 					<h4>География обслуживания</h4>
 					<p class="body-text">Предоставляем услуги в Иркутской, Новгородской областях, в Красноярском крае, республиках Тыва, Хакасия, Карелия, Московской области и других регионах РФ</p>
 				</div>
@@ -890,40 +891,44 @@
 			<!-- Наши компетенции  -->
 			<section id="competencies" class="competencies">
 				<h2 class="competencies-title">Наши компетенции</h2>
-				<article class="competencies-card competencies-card--grey fade-in">
-					<img src="../img/competencies/financial-services.png" alt="Финансовые услуги картинка" class="fade-in delay-2" />
-					<div class="competencies-card__info">
-						<h3 class="fade-in delay-1">Аутсорсинг финансовых услуг</h3>
-						<ul class="fade-in delay-2">
-							<li class="subtitle">Бухгалтерский и налоговый учёт</li>
-							<li class="subtitle">Налоговая политика</li>
-							<li class="subtitle">Международный финансовый учёт</li>
-							<li class="subtitle">Казначейство</li>
-						</ul>
-					</div>
-				</article>
-				<article class="competencies-card competencies-card--green fade-in">
-					<div class="competencies-card__info competencies-card__info--white">
-						<h3 class="fade-in delay-1">Аутсорсинг кадровых услуг</h3>
-						<ul class="fade-in delay-2">
-							<li class="subtitle">Кадровое администрирование</li>
-							<li class="subtitle">Подбор персонала</li>
-						</ul>
-					</div>
-					<img src="../img/competencies/hr-services.jpg" alt="Кадровые услуги картинка" class="fade-in delay-2" />
-				</article>
-				<article class="competencies-card competencies-card--dark-grey fade-in">
-					<img src="../img/competencies/legal-services.jpg" alt="Юридические услуги картинка" class="fade-in delay-2" />
-					<div class="competencies-card__info competencies-card__info--white">
-						<h3 class="fade-in delay-1">Аутсорсинг юридических услуг</h3>
-						<ul class="fade-in delay-2">
-							<li class="subtitle">Правовое обеспечение</li>
-							<li class="subtitle">Судебная работа</li>
-							<li class="subtitle">Управление собственностью</li>
-							<li class="subtitle">Корпоративное управление</li>
-						</ul>
-					</div>
-				</article>
+				<div class="competencies-cards">
+					<article class="competencies-card competencies-card--grey fade-in delay-1">
+						<img src="../img/competencies/financial-services.png" alt="Финансовые услуги картинка" />
+						<div class="competencies-card__info">
+							<h3>Аутсорсинг финансовых услуг</h3>
+							<ul>
+								<li class="subtitle">Бухгалтерский и налоговый учёт</li>
+								<li class="subtitle">Налоговая политика</li>
+								<li class="subtitle">Международный финансовый учёт</li>
+								<li class="subtitle">Казначейство</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="competencies-card competencies-card--dark-grey fade-in delay-1">
+						<div class="competencies-card__info competencies-card__info--white">
+							<h3>Аутсорсинг юридических услуг</h3>
+							<ul>
+								<li class="subtitle">Правовое обеспечение</li>
+								<li class="subtitle">Судебная работа</li>
+								<li class="subtitle">Управление собственностью</li>
+								<li class="subtitle">Корпоративное управление</li>
+							</ul>
+						</div>
+						<img src="../img/competencies/legal-services.jpg" alt="Юридические услуги картинка" />
+					</article>
+
+					<article class="competencies-card competencies-card--green fade-in delay-1">
+						<img src="../img/competencies/hr-services.jpg" alt="Кадровые услуги картинка" />
+						<div class="competencies-card__info competencies-card__info--white">
+							<h3>Аутсорсинг кадровых услуг</h3>
+							<ul>
+								<li class="subtitle">Кадровое администрирование</li>
+								<li class="subtitle">Подбор персонала</li>
+							</ul>
+						</div>
+					</article>
+				</div>
 			</section>
 
 			<!-- Сферы бизнеса -->

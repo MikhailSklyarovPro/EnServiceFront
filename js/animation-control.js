@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	let animationStarted = false
 
 	// Функция для проверки видимости элемента
-	function isElementInViewport(el) {
+	function isElementInViewportDigit(el) {
 		const rect = el.getBoundingClientRect()
 		return rect.top >= 0 && rect.left >= 0 && rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && rect.right <= (window.innerWidth || document.documentElement.clientWidth)
 	}
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	function checkAndStartAnimation() {
 		const container = document.querySelector('.we-in-numbers')
 
-		if (isElementInViewport(container) && !animationStarted) {
+		if (isElementInViewportDigit(container) && !animationStarted) {
 			animationStarted = true
 
 			// Запускаем анимацию для каждого числа
@@ -150,6 +150,148 @@ document.addEventListener('DOMContentLoaded', function () {
 	observer.observe(specialistsElement)
 })
 
-//Анимация наплыва карточек при скролле
-
 //Анимация плавного заполнения текстом при скролле
+document.addEventListener('DOMContentLoaded', function () {
+	const missionHeading = document.querySelector('.mission h3')
+	const missionSpans = document.querySelectorAll('.mission span')
+
+	let indexLastFillWord = 0
+	let isScrollDownLocked = false
+	let isScrollUpLocked = false
+	let isMissionCentered = false
+
+	// Устанавливаем начальное состояние
+	missionSpans.forEach((span, index) => {
+		span.style.opacity = index === 0 ? '1' : '0.6'
+	})
+
+	// Функция для проверки, находится ли h3 строго по центру
+	function isHeadingCentered() {
+		if (!missionHeading) return false
+
+		const rect = missionHeading.getBoundingClientRect()
+		const windowHeight = window.innerHeight
+		const windowWidth = window.innerWidth
+
+		const elementCenterY = rect.top + rect.height / 2
+		const elementCenterX = rect.left + rect.width / 2
+		const windowCenterY = windowHeight / 2
+		const windowCenterX = windowWidth / 2
+
+		const isCenteredY = Math.abs(elementCenterY - windowCenterY) < 50
+		const isCenteredX = Math.abs(elementCenterX - windowCenterX) < 50
+
+		return isCenteredY && isCenteredX
+	}
+
+	// Функция для обновления блокировок на основе прозрачности слов
+	function updateScrollLocks() {
+		// Проверяем условие 1: все слова = 1
+		const allWordsFilled = indexLastFillWord === missionSpans.length - 1
+
+		// Проверяем условие 2: только первое слово = 1, остальные = 0.6
+		let onlyFirstWordFilled = true
+		for (let i = 1; i < missionSpans.length; i++) {
+			if (parseFloat(missionSpans[i].style.opacity) !== 0.6) {
+				onlyFirstWordFilled = false
+				break
+			}
+		}
+		// Также проверяем что первое слово = 1
+		onlyFirstWordFilled = onlyFirstWordFilled && parseFloat(missionSpans[0].style.opacity) === 1
+
+		if (allWordsFilled) {
+			// 1) Все слова = 1 - можно скроллить вниз, нельзя вверх
+			isScrollDownLocked = false
+			isScrollUpLocked = true
+			console.log('🔓 Скролл вниз разблокирован, скролл вверх заблокирован (все слова заполнены)')
+		} else if (onlyFirstWordFilled) {
+			// 2) Только первое слово = 1 - нельзя скроллить вниз, можно вверх
+			isScrollDownLocked = true
+			isScrollUpLocked = false
+			console.log('🔓 Скролл вверх разблокирован, скролл вниз заблокирован (только первое слово заполнено)')
+		} else {
+			// 3) Любое другое состояние - нельзя скроллить ни вниз ни вверх
+			isScrollDownLocked = true
+			isScrollUpLocked = true
+			console.log('🔒 Оба направления заблокированы (промежуточное состояние)')
+		}
+	}
+
+	// Функция для проверки положения и блокировки скролла
+	function checkHeadingPosition() {
+		const centered = isHeadingCentered()
+
+		if (centered && !isMissionCentered) {
+			// h3 стал по центру - включаем блокировки на основе текущего состояния слов
+			isMissionCentered = true
+			updateScrollLocks()
+			console.log('🎯 h3 по центру - активируем блокировки скролла')
+		} else if (!centered && isMissionCentered) {
+			// h3 ушел из центра - отключаем все блокировки
+			isMissionCentered = false
+			isScrollDownLocked = false
+			isScrollUpLocked = false
+			console.log('🔓 h3 не по центру - отключаем все блокировки скролла')
+		}
+	}
+
+	// Главный обработчик скролла
+	function handleWheel(e) {
+		// Если блок не по центру - пропускаем событие
+		if (!isMissionCentered) return
+
+		const delta = e.deltaY
+
+		// Проверяем блокировки перед обработкой
+		if ((delta > 0 && isScrollDownLocked) || (delta < 0 && isScrollUpLocked)) {
+			// Блокируем скролл страницы только если направление заблокировано
+			e.preventDefault()
+			e.stopPropagation()
+
+			if (delta > 0) {
+				console.log('⬇️ Скролл вниз перехвачен')
+				if (indexLastFillWord < missionSpans.length - 1) {
+					indexLastFillWord++
+					missionSpans[indexLastFillWord].style.opacity = '1'
+					console.log(`✅ Слово ${indexLastFillWord + 1} стало непрозрачным`)
+
+					// Обновляем блокировки после изменения прозрачности
+					updateScrollLocks()
+				}
+			} else if (delta < 0) {
+				console.log('⬆️ Скролл вверх перехвачен')
+				if (indexLastFillWord > 0) {
+					missionSpans[indexLastFillWord].style.opacity = '0.6'
+					console.log(`❌ Слово ${indexLastFillWord + 1} стало прозрачным`)
+					indexLastFillWord--
+
+					// Обновляем блокировки после изменения прозрачности
+					updateScrollLocks()
+				}
+			}
+		} else {
+			// Если скролл не заблокирован - позволяем прокрутку страницы
+			// и автоматически деактивируем миссию при прокрутке
+			isMissionCentered = false
+			isScrollDownLocked = false
+			isScrollUpLocked = false
+			console.log('🔄 Разрешена прокрутка страницы - деактивируем миссию')
+		}
+	}
+
+	// Обработчик скролла для проверки положения
+	function handleScroll() {
+		checkHeadingPosition()
+	}
+
+	// Добавляем обработчики
+	window.addEventListener('wheel', handleWheel, { passive: false })
+	window.addEventListener('scroll', handleScroll, { passive: true })
+
+	// Постоянный контроль положения
+	setInterval(checkHeadingPosition, 100)
+
+	console.log('🚀 Система блокировки скролла активирована')
+	console.log(`📝 Всего слов: ${missionSpans.length}`)
+})
