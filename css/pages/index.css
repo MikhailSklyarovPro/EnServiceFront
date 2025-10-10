@@ -85,8 +85,8 @@
     opacity: 0.6;
 }
 
-body.no-scroll {
-    overflow: hidden;
+.mission span {
+    transition: all 600ms ease;
 }
 
 

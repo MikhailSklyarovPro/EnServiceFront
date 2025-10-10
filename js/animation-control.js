@@ -152,146 +152,50 @@ document.addEventListener('DOMContentLoaded', function () {
 
 //Анимация плавного заполнения текстом при скролле
 document.addEventListener('DOMContentLoaded', function () {
-	const missionHeading = document.querySelector('.mission h3')
-	const missionSpans = document.querySelectorAll('.mission span')
+	// Переменная для времени задержки между словами
+	const DELAY_BETWEEN_WORDS = 340
+	// Находим элемент h3 с классом fade-in
+	const missionText = document.querySelector('.mission h3.fade-in')
 
-	let indexLastFillWord = 0
-	let isScrollDownLocked = false
-	let isScrollUpLocked = false
-	let isMissionCentered = false
+	// Получаем все span элементы внутри h3
+	const words = missionText.querySelectorAll('span')
 
-	// Устанавливаем начальное состояние
-	missionSpans.forEach((span, index) => {
-		span.style.opacity = index === 0 ? '1' : '0.6'
-	})
+	// Флаг, чтобы отслеживать, была ли уже запущена анимация
+	let animationStarted = false
 
-	// Функция для проверки, находится ли h3 строго по центру
-	function isHeadingCentered() {
-		if (!missionHeading) return false
+	// Функция для запуска анимации
+	function startAnimation() {
+		if (animationStarted) return
+		animationStarted = true
 
-		const rect = missionHeading.getBoundingClientRect()
-		const windowHeight = window.innerHeight
-		const windowWidth = window.innerWidth
-
-		const elementCenterY = rect.top + rect.height / 2
-		const elementCenterX = rect.left + rect.width / 2
-		const windowCenterY = windowHeight / 2
-		const windowCenterX = windowWidth / 2
-
-		const isCenteredY = Math.abs(elementCenterY - windowCenterY) < 50
-		const isCenteredX = Math.abs(elementCenterX - windowCenterX) < 50
-
-		return isCenteredY && isCenteredX
+		// Запускаем анимацию для каждого слова с задержкой
+		words.forEach((word, index) => {
+			setTimeout(() => {
+				word.style.opacity = '1'
+			}, index * DELAY_BETWEEN_WORDS)
+		})
 	}
 
-	// Функция для обновления блокировок на основе прозрачности слов
-	function updateScrollLocks() {
-		// Проверяем условие 1: все слова = 1
-		const allWordsFilled = indexLastFillWord === missionSpans.length - 1
-
-		// Проверяем условие 2: только первое слово = 1, остальные = 0.6
-		let onlyFirstWordFilled = true
-		for (let i = 1; i < missionSpans.length; i++) {
-			if (parseFloat(missionSpans[i].style.opacity) !== 0.6) {
-				onlyFirstWordFilled = false
-				break
-			}
-		}
-		// Также проверяем что первое слово = 1
-		onlyFirstWordFilled = onlyFirstWordFilled && parseFloat(missionSpans[0].style.opacity) === 1
-
-		if (allWordsFilled) {
-			// 1) Все слова = 1 - можно скроллить вниз, нельзя вверх
-			isScrollDownLocked = false
-			isScrollUpLocked = true
-			console.log('🔓 Скролл вниз разблокирован, скролл вверх заблокирован (все слова заполнены)')
-		} else if (onlyFirstWordFilled) {
-			// 2) Только первое слово = 1 - нельзя скроллить вниз, можно вверх
-			isScrollDownLocked = true
-			isScrollUpLocked = false
-			console.log('🔓 Скролл вверх разблокирован, скролл вниз заблокирован (только первое слово заполнено)')
-		} else {
-			// 3) Любое другое состояние - нельзя скроллить ни вниз ни вверх
-			isScrollDownLocked = true
-			isScrollUpLocked = true
-			console.log('🔒 Оба направления заблокированы (промежуточное состояние)')
-		}
-	}
-
-	// Функция для проверки положения и блокировки скролла
-	function checkHeadingPosition() {
-		const centered = isHeadingCentered()
-
-		if (centered && !isMissionCentered) {
-			// h3 стал по центру - включаем блокировки на основе текущего состояния слов
-			isMissionCentered = true
-			updateScrollLocks()
-			console.log('🎯 h3 по центру - активируем блокировки скролла')
-		} else if (!centered && isMissionCentered) {
-			// h3 ушел из центра - отключаем все блокировки
-			isMissionCentered = false
-			isScrollDownLocked = false
-			isScrollUpLocked = false
-			console.log('🔓 h3 не по центру - отключаем все блокировки скролла')
-		}
-	}
-
-	// Главный обработчик скролла
-	function handleWheel(e) {
-		// Если блок не по центру - пропускаем событие
-		if (!isMissionCentered) return
-
-		const delta = e.deltaY
-
-		// Проверяем блокировки перед обработкой
-		if ((delta > 0 && isScrollDownLocked) || (delta < 0 && isScrollUpLocked)) {
-			// Блокируем скролл страницы только если направление заблокировано
-			e.preventDefault()
-			e.stopPropagation()
-
-			if (delta > 0) {
-				console.log('⬇️ Скролл вниз перехвачен')
-				if (indexLastFillWord < missionSpans.length - 1) {
-					indexLastFillWord++
-					missionSpans[indexLastFillWord].style.opacity = '1'
-					console.log(`✅ Слово ${indexLastFillWord + 1} стало непрозрачным`)
-
-					// Обновляем блокировки после изменения прозрачности
-					updateScrollLocks()
+	// Создаем Intersection Observer для отслеживания появления элемента в области видимости
+	const observer = new IntersectionObserver(
+		entries => {
+			entries.forEach(entry => {
+				// Если элемент находится в области видимости
+				if (entry.isIntersecting && !animationStarted) {
+					startAnimation()
+					// Отключаем наблюдение после запуска анимации
+					observer.unobserve(missionText)
 				}
-			} else if (delta < 0) {
-				console.log('⬆️ Скролл вверх перехвачен')
-				if (indexLastFillWord > 0) {
-					missionSpans[indexLastFillWord].style.opacity = '0.6'
-					console.log(`❌ Слово ${indexLastFillWord + 1} стало прозрачным`)
-					indexLastFillWord--
-
-					// Обновляем блокировки после изменения прозрачности
-					updateScrollLocks()
-				}
-			}
-		} else {
-			// Если скролл не заблокирован - позволяем прокрутку страницы
-			// и автоматически деактивируем миссию при прокрутке
-			isMissionCentered = false
-			isScrollDownLocked = false
-			isScrollUpLocked = false
-			console.log('🔄 Разрешена прокрутка страницы - деактивируем миссию')
+			})
+		},
+		{
+			// Настройки: запускаем анимацию, когда элемент находится в центре viewport
+			// с погрешностью +-70px для избежания проскальзывания
+			rootMargin: '0px 0px -70px 0px',
+			threshold: 0.5,
 		}
-	}
+	)
 
-	// Обработчик скролла для проверки положения
-	function handleScroll() {
-		checkHeadingPosition()
-	}
-
-	// Добавляем обработчики
-	window.addEventListener('wheel', handleWheel, { passive: false })
-	window.addEventListener('scroll', handleScroll, { passive: true })
-
-	// Постоянный контроль положения
-	setInterval(checkHeadingPosition, 100)
-
-	console.log('🚀 Система блокировки скролла активирована')
-	console.log(`📝 Всего слов: ${missionSpans.length}`)
+	// Начинаем наблюдение за элементом
+	observer.observe(missionText)
 })
