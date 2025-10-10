@@ -205,13 +205,13 @@
 
 /* ================== Компетенции ================== */
 .competencies {
-    position: relative;
     display: flex;
     flex-direction: column;
     /* 56px - 26px */
     gap: clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
     /* 146px - 66px */
     margin-top: clamp(4.125rem, 0.9617rem + 6.8027vw, 9.125rem);
+
 }
 
 .competencies-title {
@@ -225,9 +225,12 @@
     flex-direction: column;
     /* 56px - 26px */
     gap: clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
+
 }
 
 .competencies-card {
+    position: sticky;
+    top: 0px;
     display: flex;
     justify-content: space-between;
     /* 135px - 36px */
@@ -239,6 +242,22 @@
     width: 100%;
     /* 702px - 527px*/
     height: clamp(33.938rem, 17.3763rem + 22.0822vw, 43.875rem);
+}
+
+
+.competencies-card:nth-child(1) {
+    top: 0;
+    z-index: 1;
+}
+
+.competencies-card:nth-child(2) {
+    top: 50px;
+    z-index: 2;
+}
+
+.competencies-card:nth-child(3) {
+    top: 100px;
+    z-index: 3;
 }
 
 .competencies-card--grey {
@@ -286,9 +305,6 @@
     gap: clamp(1rem, -0.8750rem + 2.0833vw, 1.625rem);
     order: 3;
 }
-
-
-
 
 /* ================== Сферы бизнеса ==================*/
 .service-areas {
