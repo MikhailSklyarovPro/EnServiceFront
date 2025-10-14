@@ -123,15 +123,7 @@
     stroke: var(--color-orange);
 }
 
-.logo:active {
-    filter: opacity(0.8)
-}
-
 @media (hover: hover) and (pointer: fine) {
-    .logo:hover {
-        filter: opacity(0.8)
-    }
-
     .header--desktop .menu a:hover {
         background-color: var(--color-orange);
     }

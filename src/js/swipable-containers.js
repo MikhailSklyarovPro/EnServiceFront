@@ -142,13 +142,21 @@ document.addEventListener('DOMContentLoaded', function () {
 		function getCardsToScroll(swipeDistance, cardWidth) {
 			const absDistance = Math.abs(swipeDistance)
 
+			// Минимальное расстояние для свайпа (чтобы избежать случайных кликов)
+			const minSwipeDistance = 30 // 30px минимальное расстояние
+
+			// Если свайп слишком маленький, не прокручиваем
+			if (absDistance < minSwipeDistance) {
+				return 0 // Не прокручиваем
+			}
+
 			// Определяем сколько карточек прокрутить based on силы свайпа
 			if (absDistance >= cardWidth * 2.5) {
 				return 3 // Очень сильный свайп - 3 карточки
 			} else if (absDistance >= cardWidth * 1.5) {
 				return 2 // Сильный свайп - 2 карточки
 			} else {
-				return 1 // Любой свайп, даже 1px - минимум 1 карточка
+				return 1 // Обычный свайп - 1 карточка
 			}
 		}
 
@@ -158,6 +166,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			const direction = currentSwipeDistance > 0 ? 'next' : 'prev'
 			const cardsToScroll = getCardsToScroll(currentSwipeDistance, swipeCardWidth)
+
+			// Если расстояние свайпа слишком маленькое, не выполняем прокрутку
+			if (cardsToScroll === 0) {
+				currentSwipeDistance = 0
+				return
+			}
 
 			if (isInfinite) {
 				// Бесконечный режим - особые правила для границ

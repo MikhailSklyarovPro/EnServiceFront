@@ -87,19 +87,19 @@
 				<div class="swipable-wrapper">
 					<div class="we-in-numbers swipable-container">
 						<div class="fact fade-in swipable-item">
-							<h2>12</h2>
+							<h2 data-number="12">12</h2>
 							<span class="fact__info body-text">лет работаем на рынке</span>
 						</div>
 						<div class="fact fade-in delay-1 swipable-item">
-							<h2>16</h2>
+							<h2 data-number="16">16</h2>
 							<span class="fact__info body-text">регионов обслуживания</span>
 						</div>
 						<div class="fact fade-in delay-2 swipable-item">
-							<h2>10</h2>
+							<h2 data-number="10">10</h2>
 							<span class="fact__info body-text">направлений аутсорсинга</span>
 						</div>
 						<div class="fact fade-in delay-3 swipable-item">
-							<h2 class="fact__number">165</h2>
+							<h2 data-number="165">165</h2>
 							<span class="fact__info body-text">компаний на обслуживании</span>
 						</div>
 					</div>
@@ -888,10 +888,10 @@
 			</section>
 
 			<!-- Наши компетенции  -->
-			<section id="competencies" class="competencies">
+			<section id="services" class="competencies">
 				<h2 class="competencies-title" onclick="copyText(this)">Наши компетенции</h2>
 				<div class="competencies-cards">
-					<article class="competencies-card competencies-card--grey fade-in delay-1">
+					<article class="competencies-card competencies-card--grey">
 						<img src="img/competencies/financial-services.png" alt="Финансовые услуги картинка" />
 						<div class="competencies-card__info">
 							<h3 onclick="copyText(this)">Аутсорсинг финансовых услуг</h3>
@@ -904,7 +904,7 @@
 						</div>
 					</article>
 
-					<article class="competencies-card competencies-card--dark-grey fade-in delay-1">
+					<article class="competencies-card competencies-card--dark-grey">
 						<div class="competencies-card__info competencies-card__info--white">
 							<h3 onclick="copyText(this)">Аутсорсинг юридических услуг</h3>
 							<ul onclick="copyText(this)">
@@ -917,7 +917,7 @@
 						<img src="img/competencies/legal-services.jpg" alt="Юридические услуги картинка" />
 					</article>
 
-					<article class="competencies-card competencies-card--green fade-in delay-1">
+					<article class="competencies-card competencies-card--green">
 						<img src="img/competencies/hr-services.jpg" alt="Кадровые услуги картинка" />
 						<div class="competencies-card__info competencies-card__info--white">
 							<h3 onclick="copyText(this)">Аутсорсинг кадровых услуг</h3>
@@ -969,67 +969,99 @@
 								</div>
 							</article>
 							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-1.png" alt="Производствоэлектрической энергии" />
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-1.png" alt="Производствоэлектрической энергии" />
+								</div>
 								<h5>Производство электрической энергии</h5>
 							</article>
 							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-2.png" alt="Производство тепловой энергии" />
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-2.png" alt="Производство тепловой энергии" />
+								</div>
 								<h5>Производство тепловой энергии</h5>
 							</article>
 							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-3.png" alt="Производство солнечной энергии" />
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-3.png" alt="Производство солнечной энергии" />
+								</div>
 								<h5>Производство солнечной энергии</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-4.png" alt="Передача энергии" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-4.png" alt="Передача энергии" />
+								</div>
 								<h5>Передача энергии</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-5.png" alt="Сбыт энергии" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-5.png" alt="Сбыт энергии" />
+								</div>
 								<h5>Сбыт энергии</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-6.png" alt="Управляющие компании и ЖКХ" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-6.png" alt="Управляющие компании и ЖКХ" />
+								</div>
 								<h5>Управляющие компании и ЖКХ</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-7.png" alt="Ремонтные и инжиниринговые услуги" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-7.png" alt="Ремонтные и инжиниринговые услуги" />
+								</div>
 								<h5>Ремонтные и инжиниринговые услуги</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-8.png" alt="Производство строительных материалов" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-8.png" alt="Производство строительных материалов" />
+								</div>
 								<h5>Производство строительных материалов</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-9.png" alt="Добыча и переработка угля" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-9.png" alt="Добыча и переработка угля" />
+								</div>
 								<h5>Добыча и переработка угля</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-10.png" alt="Рудоремонтные работы" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-10.png" alt="Рудоремонтные работы" />
+								</div>
 								<h5>Рудоремонтные работы</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-11.png" alt="Транспорт и логистика" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-11.png" alt="Транспорт и логистика" />
+								</div>
 								<h5>Транспорт и логистика</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-12.png" alt="Аэропортовые услуги" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-12.png" alt="Аэропортовые услуги" />
+								</div>
 								<h5>Аэропортовые услуги</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-13.png" alt="Туризм и развитие регионов" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-13.png" alt="Туризм и развитие регионов" />
+								</div>
 								<h5>Туризм и развитие регионов</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-14.png" alt="Спорт и экология" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-14.png" alt="Спорт и экология" />
+								</div>
 								<h5>Спорт и экология</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-15.png" alt="Услуги связи, интернета, цифрового телевидения" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-15.png" alt="Услуги связи, интернета, цифрового телевидения" />
+								</div>
 								<h5>Услуги связи, интернета, цифрового телевидения</h5>
 							</article>
-							<article class="service-area__card fade-in delay-2 swipable-item">
-								<img src="img/business-areas/card-16.png" alt="Диджитал-технологии" />
+							<article class="service-area__card swipable-item">
+								<div class="service-area__card-image__container">
+									<img src="img/business-areas/card-16.png" alt="Диджитал-технологии" />
+								</div>
 								<h5>Диджитал-технологии</h5>
 							</article>
 						</div>
@@ -1050,7 +1082,7 @@
 							<p class="wrapper-specialists__description subtitle fade-in" onclick="copyText(this)">Уверены, что наши сотрудники — это главный актив, который помогает нам достигать выдающихся результатов в сфере аутсорсинга</p>
 							<article class="specialists fade-in delay-1">
 								<div class="specialists__fact" onclick="copyText(this)">
-									<h2>750</h2>
+									<h3>750</h3>
 									<span class="body-text">специалистов уже выбрали нас</span>
 								</div>
 								<div class="wrapper-specialists__avatars">
@@ -1124,24 +1156,28 @@
 						</div>
 						<div class="career-card__send-file">
 							<div class="file-upload-container" id="file-upload-container">
-								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
-									<path d="M4 16.7422C2.79401 15.935 2 14.5602 2 13C2 10.6564 3.79151 8.73129 6.07974 8.51937C6.54781 5.67213 9.02024 3.5 12 3.5C14.9798 3.5 17.4522 5.67213 17.9203 8.51937C20.2085 8.73129 22 10.6564 22 13C22 14.5602 21.206 15.935 20 16.7422M8 16.5L12 12.5M12 12.5L16 16.5M12 12.5V21.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-								</svg>
-								<label for="file-input" class="file-upload-label link--white body-text">Нажмите или перенесите файлы для загрузки</label>
-								<input type="file" id="file-input" multiple accept=".pdf,.doc,.docx" style="display: none" />
-								<div class="file-upload-hint caption" id="file-upload-hint">
-									<span>PDF, DOC, DOCX</span>
-									<span>До 3 файлов, допустимый размер одного файла — 20 МБ</span>
+								<div class="file-upload-wrapper-info">
+									<div class="file-upload-info">
+										<svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+											<path d="M4 16.7422C2.79401 15.935 2 14.5602 2 13C2 10.6564 3.79151 8.73129 6.07974 8.51937C6.54781 5.67213 9.02024 3.5 12 3.5C14.9798 3.5 17.4522 5.67213 17.9203 8.51937C20.2085 8.73129 22 10.6564 22 13C22 14.5602 21.206 15.935 20 16.7422M8 16.5L12 12.5M12 12.5L16 16.5M12 12.5V21.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+										<label for="file-input" class="file-upload-label link--white body-text">Нажмите или перенесите файлы для загрузки</label>
+										<input type="file" id="file-input" multiple accept=".pdf,.doc,.docx" style="display: none" />
+										<div class="file-upload-hint caption" id="file-upload-hint">
+											<span>PDF, DOC, DOCX</span>
+											<span>До 3 файлов, допустимый размер одного файла — 20 МБ</span>
+										</div>
+									</div>
+									<div class="file-list" id="file-list"></div>
 								</div>
 								<span class="file-upload-error caption"></span>
-								<div class="file-list" id="file-list"></div>
 							</div>
 							<div class="career-card__controls">
 								<span class="caption">
 									Нажимая на кнопку «Отправить» вы принимаете
 									<a href="files/document.pdf" target="_blank" class="link--white caption">условия обработки персональных данных</a>
 								</span>
-								<button class="career-card__btn-send btn btn--orange body-text" type="button" id="send-btn" disabled>Отправить</button>
+								<button class="career-card__btn-send btn btn--orange body-text" type="button" id="send-btn">Отправить</button>
 							</div>
 						</div>
 					</article>
@@ -1196,17 +1232,17 @@
 			</div>
 			<div class="wrapper-contacts">
 				<div class="contacts">
-					<a href="mailto:office@enplus-service.ru" class="link--orange subtitle-medium">office@enplus-service.ru</a>
-					<a href="tel:73952795511" class="link--orange subtitle-medium">+7 3952 79-55-11</a>
+					<a href="mailto:office@enplus-service.ru" class="link subtitle-medium">office@enplus-service.ru</a>
+					<a href="tel:73952795511" class="link subtitle-medium">+7 3952 79-55-11</a>
 				</div>
 				<div class="wrapper-address">
 					<div class="address">
 						<p class="address-caption body-text">Предоставление справок/информации</p>
-						<p class="subtitle-medium" onclick="copyText(this)">г. Иркутск, ул. Байкальская, д. 295Б, Бизнес-центр «СанЛайф»</p>
+						<p class="address-value subtitle-medium" onclick="copyText(this)">г. Иркутск, ул. Байкальская, д. 295Б, Бизнес-центр «СанЛайф»</p>
 					</div>
 					<div class="address">
 						<p class="address-caption body-text">Фактический адрес</p>
-						<p class="subtitle-medium" onclick="copyText(this)">г. Иркутск, ул. Бурлова, д. 2</p>
+						<p class="address-value subtitle-medium" onclick="copyText(this)">г. Иркутск, ул. Бурлова, д. 2</p>
 					</div>
 				</div>
 			</div>

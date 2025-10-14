@@ -23,3 +23,6 @@ function showNotification() {
 		}, 1000)
 	}, 10)
 }
+
+// Делаем функцию глобальной для использования в copy-text.js
+window.showNotification = showNotification

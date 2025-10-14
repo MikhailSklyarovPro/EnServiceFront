@@ -13,12 +13,14 @@ document.addEventListener('DOMContentLoaded', function () {
 	let files = []
 	let errorTimeout = null
 
-	// Функция для обновления состояния кнопки отправки
-	function updateSendButtonState() {
-		// Кнопка активна только если есть хотя бы один файл и ни один файл не загружается
-		const hasFiles = files.length > 0
-		const isUploading = files.some(fileObj => fileObj.isUploading)
-		sendBtn.disabled = !hasFiles || isUploading
+	// Функция для обновления отображения элементов
+	function updateElementsVisibility() {
+		// Показываем/скрываем список файлов
+		if (files.length > 0) {
+			fileList.style.display = 'flex'
+		} else {
+			fileList.style.display = 'none'
+		}
 	}
 
 	// Функция для показа ошибки
@@ -30,11 +32,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		// Устанавливаем текст ошибки
 		fileUploadError.textContent = message
-		fileUploadError.classList.remove('hidden')
+		fileUploadError.style.display = 'block'
+
+		// Если это ошибка о необходимости прикрепить файл, меняем цвет границы
+		if (message === '*Прикрепите файл. Максимальное кол-во 3 файла') {
+			fileUploadContainer.style.borderColor = 'var(--color-error)'
+		}
 
 		// Скрываем ошибку через 5 секунд
 		errorTimeout = setTimeout(() => {
-			fileUploadError.classList.add('hidden')
+			fileUploadError.style.display = 'none'
+			// Возвращаем исходный цвет границы
+			fileUploadContainer.style.borderColor = ''
 		}, 5000)
 	}
 
@@ -44,7 +53,9 @@ document.addEventListener('DOMContentLoaded', function () {
 			clearTimeout(errorTimeout)
 			errorTimeout = null
 		}
-		fileUploadError.classList.add('hidden')
+		fileUploadError.style.display = 'none'
+		// Возвращаем исходный цвет границы
+		fileUploadContainer.style.borderColor = ''
 	}
 
 	// Валидация файлов
@@ -55,19 +66,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		// Проверка количества файлов
 		if (files.length + fileList.length > maxFiles) {
-			return { isValid: false, error: `Максимальное количество файлов: ${maxFiles}` }
+			return { isValid: false, error: `*Максимальное количество файлов: ${maxFiles}` }
 		}
 
 		// Проверка каждого файла
 		for (let file of fileList) {
 			// Проверка типа файла
 			if (!allowedTypes.includes(file.type)) {
-				return { isValid: false, error: 'Недопустимый формат файла. Разрешены только PDF, DOC, DOCX' }
+				return { isValid: false, error: '*Недопустимый формат файла. Разрешены только PDF, DOC, DOCX' }
 			}
 
 			// Проверка размера файла
 			if (file.size > maxSize) {
-				return { isValid: false, error: 'Размер файла превышает 20 МБ' }
+				return { isValid: false, error: '*Размер файла превышает 20 МБ' }
 			}
 		}
 
@@ -99,8 +110,8 @@ document.addEventListener('DOMContentLoaded', function () {
 		// Обновить отображение списка файлов
 		renderFileList()
 
-		// Обновляем состояние кнопки (будет disabled, так как файлы загружаются)
-		updateSendButtonState()
+		// Обновляем видимость элементов
+		updateElementsVisibility()
 
 		// Имитация загрузки файлов (в реальном приложении здесь был бы реальный процесс загрузки)
 		setTimeout(() => {
@@ -110,8 +121,8 @@ document.addEventListener('DOMContentLoaded', function () {
 				}
 			}
 			renderFileList()
-			// После завершения загрузки обновляем состояние кнопки
-			updateSendButtonState()
+			// После завершения загрузки обновляем видимость элементов
+			updateElementsVisibility()
 		}, 3000)
 	}
 
@@ -150,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	function removeFile(fileId) {
 		files = files.filter(fileObj => fileObj.id !== fileId)
 		renderFileList()
-		updateSendButtonState()
+		updateElementsVisibility()
 	}
 
 	// Обработчик выбора файлов через input
@@ -206,9 +217,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	// Обработчик отправки формы
 	sendBtn.addEventListener('click', async function () {
-		// Показываем ошибку, если нет файлов (дополнительная проверка)
+		// Показываем ошибку, если нет файлов
 		if (files.length === 0) {
-			showError('Пожалуйста, добавьте хотя бы один файл')
+			showError('*Прикрепите файл. Максимальное кол-во 3 файла')
 			return
 		}
 
@@ -246,21 +257,21 @@ document.addEventListener('DOMContentLoaded', function () {
 				careerCard.style.display = 'none'
 				careerCardError.style.display = 'flex'
 				// Показываем ошибку отправки
-				showError('Ошибка отправки файлов. Попробуйте еще раз.')
+				showError('*Ошибка отправки файлов. Попробуйте еще раз.')
 			}
 		} catch (error) {
 			// Ошибка сети или другая ошибка
 			careerCard.style.display = 'none'
 			careerCardSuccess.style.display = 'flex'
 			// Показываем ошибку сети
-			showError('Ошибка сети. Проверьте подключение и попробуйте еще раз.')
+			showError('*Ошибка сети. Проверьте подключение и попробуйте еще раз.')
 		} finally {
 			// Восстановить кнопку
 			sendBtn.innerHTML = originalText
-			updateSendButtonState() // Используем нашу функцию вместо простой проверки
+			sendBtn.disabled = false
 		}
 	})
 
-	// Инициализация начального состояния кнопки
-	updateSendButtonState()
+	// Инициализация начального состояния элементов
+	updateElementsVisibility()
 })

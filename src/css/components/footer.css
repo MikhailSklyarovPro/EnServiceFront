@@ -58,6 +58,10 @@
     gap: 8px;
 }
 
+.footer .address-value {
+    text-wrap-style: balance;
+}
+
 .footer .address:first-child,
 .footer .contacts a:first-child {
     flex: 5;
