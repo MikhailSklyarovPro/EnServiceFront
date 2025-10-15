@@ -104,7 +104,9 @@
 						</div>
 					</div>
 				</div>
-				<article class="main-screen__background fade-in"></article>
+				<article class="main-screen-image fade-in">
+					<img src="img/main-screen/main-screen.png" alt="" />
+				</article>
 			</section>
 
 			<!-- Миссия  -->
@@ -891,40 +893,64 @@
 			<section id="services" class="competencies">
 				<h2 class="competencies-title" onclick="copyText(this)">Наши компетенции</h2>
 				<div class="competencies-cards">
-					<article class="competencies-card competencies-card--grey">
-						<img src="img/competencies/financial-services.png" alt="Финансовые услуги картинка" />
-						<div class="competencies-card__info">
-							<h3 onclick="copyText(this)">Аутсорсинг финансовых услуг</h3>
-							<ul onclick="copyText(this)">
-								<li class="subtitle">Бухгалтерский и налоговый учёт</li>
-								<li class="subtitle">Налоговая политика</li>
-								<li class="subtitle">Международный финансовый учёт</li>
-								<li class="subtitle">Казначейство</li>
-							</ul>
+					<article class="competencies-card-wrapper">
+						<div class="competencies-card__left-slice">
+							<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+								<path d="M77.9706 7.02943C82.4714 2.52856 88.5759 0 94.9411 0H120V120H0V94.9411C0 88.5759 2.52856 82.4714 7.02944 77.9706L77.9706 7.02943Z" fill="var(--color-light-gray)" />
+							</svg>
+							<div class="competencies-card__empty-block"></div>
+						</div>
+						<div class="competencies-card competencies-card--grey">
+							<img src="img/competencies/financial-services.png" alt="Финансовые услуги картинка" />
+							<div class="competencies-card__info">
+								<h3 onclick="copyText(this)">Аутсорсинг финансовых услуг</h3>
+								<ul onclick="copyText(this)">
+									<li class="subtitle">Бухгалтерский и налоговый учёт</li>
+									<li class="subtitle">Налоговая политика</li>
+									<li class="subtitle">Международный финансовый учёт</li>
+									<li class="subtitle">Казначейство</li>
+								</ul>
+							</div>
 						</div>
 					</article>
 
-					<article class="competencies-card competencies-card--dark-grey">
-						<div class="competencies-card__info competencies-card__info--white">
-							<h3 onclick="copyText(this)">Аутсорсинг юридических услуг</h3>
-							<ul onclick="copyText(this)">
-								<li class="subtitle">Правовое обеспечение</li>
-								<li class="subtitle">Судебная работа</li>
-								<li class="subtitle">Управление собственностью</li>
-								<li class="subtitle">Корпоративное управление</li>
-							</ul>
+					<article class="competencies-card-wrapper">
+						<div class="competencies-card__left-slice">
+							<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+								<path d="M77.9706 7.02943C82.4714 2.52856 88.5759 0 94.9411 0H120V120H0V94.9411C0 88.5759 2.52856 82.4714 7.02944 77.9706L77.9706 7.02943Z" fill="var(--color-dark-gray)" />
+							</svg>
+							<div class="competencies-card__empty-block"></div>
 						</div>
-						<img src="img/competencies/legal-services.jpg" alt="Юридические услуги картинка" />
+						<div class="competencies-card competencies-card--dark-grey">
+							<div class="competencies-card__info competencies-card__info--white">
+								<h3 onclick="copyText(this)">Аутсорсинг юридических услуг</h3>
+								<ul onclick="copyText(this)">
+									<li class="subtitle">Правовое обеспечение</li>
+									<li class="subtitle">Судебная работа</li>
+									<li class="subtitle">Управление собственностью</li>
+									<li class="subtitle">Корпоративное управление</li>
+								</ul>
+							</div>
+							<img src="img/competencies/legal-services.png" alt="Юридические услуги картинка" />
+						</div>
 					</article>
 
-					<article class="competencies-card competencies-card--green">
-						<img src="img/competencies/hr-services.jpg" alt="Кадровые услуги картинка" />
-						<div class="competencies-card__info competencies-card__info--white">
-							<h3 onclick="copyText(this)">Аутсорсинг кадровых услуг</h3>
-							<ul onclick="copyText(this)">
-								<li class="subtitle">Кадровое администрирование</li>
-								<li class="subtitle">Подбор персонала</li>
-							</ul>
+					<article class="competencies-card-wrapper">
+						<div class="competencies-card__left-slice">
+							<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+								<path d="M77.9706 7.02943C82.4714 2.52856 88.5759 0 94.9411 0H120V120H0V94.9411C0 88.5759 2.52856 82.4714 7.02944 77.9706L77.9706 7.02943Z" fill="var(--color-green)" />
+							</svg>
+							<div class="competencies-card__empty-block"></div>
+						</div>
+						<div class="competencies-card competencies-card--green">
+							<img src="img/competencies/hr-services.png" alt="Кадровые услуги картинка" />
+							<div class="competencies-card__info competencies-card__info--white">
+								<h3 onclick="copyText(this)">Аутсорсинг кадровых услуг</h3>
+								<ul onclick="copyText(this)">
+									<li class="subtitle">Кадровое администрирование</li>
+									<li class="subtitle">Подбор персонала</li>
+								</ul>
+							</div>
 						</div>
 					</article>
 				</div>
@@ -1143,69 +1169,111 @@
 							</div>
 						</div>
 					</div>
-					<article class="career-card fade-in">
-						<div class="career-card__info">
-							<div class="career-card__title">
-								<h3 onclick="copyText(this)">Присоединяйтесь к нам!</h3>
-								<p class="body-text" onclick="copyText(this)">Если вы стремитесь к профессиональному росту и хотите работать в команде, где ценятся идеи и инициативы, мы будем рады видеть вас среди нас</p>
-							</div>
-							<div class="career-card__contacts">
-								<span class="career-card__label body-text">Контакты для связи</span>
-								<a href="mailto:hr@enplus-service.ru" class="subtitle link--white">hr@enplus-service.ru</a>
-							</div>
+					<article class="career-card-wrapper fade-in">
+						<div class="career-card__left-slice">
+							<div class="career-card__empty-block"></div>
+							<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+								<path d="M-3.49691e-06 6.10352e-05L1.64387e-06 26.5514C2.81957e-06 32.6237 2.30177 38.4702 6.44142 42.9128L33.8822 72.3614C38.4219 77.2333 44.7817 80 51.4408 80L80 80L80 5.75382e-05L-3.49691e-06 6.10352e-05Z" fill="var(--color-green)" />
+							</svg>
 						</div>
-						<div class="career-card__send-file">
-							<div class="file-upload-container" id="file-upload-container">
-								<div class="file-upload-wrapper-info">
-									<div class="file-upload-info">
-										<svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
-											<path d="M4 16.7422C2.79401 15.935 2 14.5602 2 13C2 10.6564 3.79151 8.73129 6.07974 8.51937C6.54781 5.67213 9.02024 3.5 12 3.5C14.9798 3.5 17.4522 5.67213 17.9203 8.51937C20.2085 8.73129 22 10.6564 22 13C22 14.5602 21.206 15.935 20 16.7422M8 16.5L12 12.5M12 12.5L16 16.5M12 12.5V21.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-										</svg>
-										<label for="file-input" class="file-upload-label link--white body-text">Нажмите или перенесите файлы для загрузки</label>
-										<input type="file" id="file-input" multiple accept=".pdf,.doc,.docx" style="display: none" />
-										<div class="file-upload-hint caption" id="file-upload-hint">
-											<span>PDF, DOC, DOCX</span>
-											<span>До 3 файлов, допустимый размер одного файла — 20 МБ</span>
-										</div>
-									</div>
-									<div class="file-list" id="file-list"></div>
+						<div class="career-card">
+							<div class="career-card__info">
+								<div class="career-card__title">
+									<h3 onclick="copyText(this)">Присоединяйтесь к нам!</h3>
+									<p class="body-text" onclick="copyText(this)">Если вы стремитесь к профессиональному росту и хотите работать в команде, где ценятся идеи и инициативы, мы будем рады видеть вас среди нас</p>
 								</div>
-								<span class="file-upload-error caption"></span>
+								<div class="career-card__contacts">
+									<span class="career-card__label body-text">Контакты для связи</span>
+									<a href="mailto:hr@enplus-service.ru" class="subtitle link--white">hr@enplus-service.ru</a>
+								</div>
 							</div>
-							<div class="career-card__controls">
-								<span class="caption">
-									Нажимая на кнопку «Отправить» вы принимаете
-									<a href="files/document.pdf" target="_blank" class="link--white caption">условия обработки персональных данных</a>
-								</span>
-								<button class="career-card__btn-send btn btn--orange body-text" type="button" id="send-btn">Отправить</button>
+							<div class="career-card__send-file">
+								<div class="file-upload-container" id="file-upload-container">
+									<div class="file-upload-wrapper-info">
+										<div class="file-upload-info">
+											<svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+												<path d="M4 16.7422C2.79401 15.935 2 14.5602 2 13C2 10.6564 3.79151 8.73129 6.07974 8.51937C6.54781 5.67213 9.02024 3.5 12 3.5C14.9798 3.5 17.4522 5.67213 17.9203 8.51937C20.2085 8.73129 22 10.6564 22 13C22 14.5602 21.206 15.935 20 16.7422M8 16.5L12 12.5M12 12.5L16 16.5M12 12.5V21.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+											<label for="file-input" class="file-upload-label link--white body-text">Нажмите или перенесите файлы для загрузки</label>
+											<input type="file" id="file-input" multiple accept=".pdf,.doc,.docx" style="display: none" />
+											<div class="file-upload-hint caption" id="file-upload-hint">
+												<span>PDF, DOC, DOCX</span>
+												<span>До 3 файлов, допустимый размер одного файла — 20 МБ</span>
+											</div>
+										</div>
+										<div class="file-list" id="file-list"></div>
+									</div>
+									<span class="file-upload-error caption"></span>
+								</div>
+								<div class="career-card__controls">
+									<span class="caption">
+										Нажимая на кнопку «Отправить» вы принимаете
+										<a href="files/document.pdf" target="_blank" class="link--white caption">условия обработки персональных данных</a>
+									</span>
+									<button class="career-card__btn-send btn btn--orange body-text" type="button" id="send-btn">Отправить</button>
+								</div>
 							</div>
+						</div>
+						<div class="career-card__right-slice">
+							<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+								<path d="M80 79.9999L80 53.4486C80 47.3763 77.6982 41.5298 73.5586 37.0872L46.1178 7.63858C41.5781 2.76672 35.2183 1.95747e-06 28.5592 2.24855e-06L0 3.49691e-06L3.49691e-06 79.9999L80 79.9999Z" fill="var(--color-green)" />
+							</svg>
+							<div class="career-card__empty-block"></div>
 						</div>
 					</article>
-					<article class="career-card--error fade-in">
-						<div class="career-card__info">
-							<div class="career-card__title">
-								<h3>Что‑то пошло не так!</h3>
-								<p class="body-text">Уже решаем вопрос! Попробуйте заполнить форму позже или отправьте резюме на почту.</p>
-							</div>
-							<div class="career-card__contacts">
-								<span class="career-card__label body-text">Контакты для связи</span>
-								<a href="mailto:hr@enplus-service.ru" class="subtitle link--white">hr@enplus-service.ru</a>
-							</div>
+					<article class="career-card-wrapper--error fade-in">
+						<div class="career-card__left-slice">
+							<div class="career-card__empty-block"></div>
+							<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+								<path d="M-3.49691e-06 6.10352e-05L1.64387e-06 26.5514C2.81957e-06 32.6237 2.30177 38.4702 6.44142 42.9128L33.8822 72.3614C38.4219 77.2333 44.7817 80 51.4408 80L80 80L80 5.75382e-05L-3.49691e-06 6.10352e-05Z" fill="var(--color-green)" />
+							</svg>
 						</div>
-						<img class="career-card-background" src="img/career/background-error.png" alt="Ошибка отправки резюме" />
+						<div class="career-card--error">
+							<div class="career-card__info">
+								<div class="career-card__title">
+									<h3>Что‑то пошло не так!</h3>
+									<p class="body-text">Уже решаем вопрос! Попробуйте заполнить форму позже или отправьте резюме на почту.</p>
+								</div>
+								<div class="career-card__contacts">
+									<span class="career-card__label body-text">Контакты для связи</span>
+									<a href="mailto:hr@enplus-service.ru" class="subtitle link--white">hr@enplus-service.ru</a>
+								</div>
+							</div>
+							<img class="career-card-background" src="img/career/background-error.png" alt="Ошибка отправки резюме" />
+						</div>
+						<div class="career-card__right-slice">
+							<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+								<path d="M80 79.9999L80 53.4486C80 47.3763 77.6982 41.5298 73.5586 37.0872L46.1178 7.63858C41.5781 2.76672 35.2183 1.95747e-06 28.5592 2.24855e-06L0 3.49691e-06L3.49691e-06 79.9999L80 79.9999Z" fill="var(--color-green)" />
+							</svg>
+							<div class="career-card__empty-block"></div>
+						</div>
 					</article>
-					<article class="career-card--success fade-in">
-						<div class="career-card__info">
-							<div class="career-card__title">
-								<h3>Резюме успешно отправлено!</h3>
-								<p class="body-text">Приступаем к рассмотрению вашей кандидатуры. Будьте на связи, совсем скоро мы свяжемся с вами.</p>
-							</div>
-							<div class="career-card__contacts">
-								<span class="career-card__label body-text">Контакты для связи</span>
-								<a href="mailto:hr@enplus-service.ru" class="subtitle link--white">hr@enplus-service.ru</a>
-							</div>
+					<article class="career-card-wrapper--success fade-in">
+						<div class="career-card__left-slice">
+							<div class="career-card__empty-block"></div>
+							<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+								<path d="M-3.49691e-06 6.10352e-05L1.64387e-06 26.5514C2.81957e-06 32.6237 2.30177 38.4702 6.44142 42.9128L33.8822 72.3614C38.4219 77.2333 44.7817 80 51.4408 80L80 80L80 5.75382e-05L-3.49691e-06 6.10352e-05Z" fill="var(--color-green)" />
+							</svg>
 						</div>
-						<img class="career-card-background" src="img/career/background-success.png" alt="Резюме успешно отправлено" />
+						<div class="career-card--success">
+							<div class="career-card__info">
+								<div class="career-card__title">
+									<h3>Резюме успешно отправлено!</h3>
+									<p class="body-text">Приступаем к рассмотрению вашей кандидатуры. Будьте на связи, совсем скоро мы свяжемся с вами.</p>
+								</div>
+								<div class="career-card__contacts">
+									<span class="career-card__label body-text">Контакты для связи</span>
+									<a href="mailto:hr@enplus-service.ru" class="subtitle link--white">hr@enplus-service.ru</a>
+								</div>
+							</div>
+							<img class="career-card-background" src="img/career/background-success.png" alt="Резюме успешно отправлено" />
+						</div>
+						<div class="career-card__right-slice">
+							<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+								<path d="M80 79.9999L80 53.4486C80 47.3763 77.6982 41.5298 73.5586 37.0872L46.1178 7.63858C41.5781 2.76672 35.2183 1.95747e-06 28.5592 2.24855e-06L0 3.49691e-06L3.49691e-06 79.9999L80 79.9999Z" fill="var(--color-green)" />
+							</svg>
+							<div class="career-card__empty-block"></div>
+						</div>
 					</article>
 				</div>
 			</section>

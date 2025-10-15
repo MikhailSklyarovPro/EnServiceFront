@@ -5,9 +5,9 @@ document.addEventListener('DOMContentLoaded', function () {
 	const fileUploadError = document.querySelector('.file-upload-error')
 	const fileList = document.getElementById('file-list')
 	const sendBtn = document.getElementById('send-btn')
-	const careerCard = document.querySelector('.career-card')
-	const careerCardError = document.querySelector('.career-card--error')
-	const careerCardSuccess = document.querySelector('.career-card--success')
+	const careerCard = document.querySelector('.career-card-wrapper')
+	const careerCardError = document.querySelector('.career-card-wrapper--error')
+	const careerCardSuccess = document.querySelector('.career-card-wrapper--success')
 
 	// Массив для хранения файлов
 	let files = []
