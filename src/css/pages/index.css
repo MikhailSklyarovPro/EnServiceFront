@@ -308,6 +308,14 @@
     margin: 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) clamp(2.875rem, 1.3580rem + 6.4725vw, 9.125rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
 }
 
+.career-card-wrapper,
+.career-card-wrapper--error,
+.career-card-wrapper--success {
+    overflow: clip;
+    /* 492px - 475px */
+    height: clamp(29.688rem, 29.4302rem + 1.0998vw, 30.75rem);
+}
+
 .career-card__left-slice {
     display: flex;
     flex-direction: column;
@@ -441,18 +449,12 @@
     max-width: 900px;
 }
 
-.service-areas__wrapper-cards {
-    display: flex;
-    /* 24px - 16px */
-    gap: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
-}
-
 .service-areas__card--fixed {
     opacity: 1;
     visibility: visible;
     position: relative;
-    /* 360px - 267px */
-    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 346px - 267px */
+    width: clamp(16.688rem, 15.4897rem + 5.1128vw, 21.625rem);
     /* 442px - 328px */
     height: clamp(20.5rem, 18.7706rem + 7.3786vw, 27.625rem);
     display: flex;
@@ -470,8 +472,8 @@
     opacity: 0;
     visibility: hidden;
     position: absolute;
-    /* 360px - 267px */
-    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 346px - 267px */
+    width: clamp(16.688rem, 15.4897rem + 5.1128vw, 21.625rem);
     /* 442px - 328px */
     height: clamp(20.5rem, 18.7706rem + 7.3786vw, 27.625rem);
     display: flex;
@@ -534,8 +536,8 @@
 }
 
 .service-area__card {
-    /* 360px - 267px */
-    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
+    /* 346px - 267px */
+    width: clamp(16.688rem, 15.4897rem + 5.1128vw, 21.625rem);
     /* 442px - 328px */
     height: clamp(20.5rem, 18.7706rem + 7.3786vw, 27.625rem);
     display: flex;
@@ -547,8 +549,6 @@
 }
 
 .service-area__card-image__container {
-    /* 360px - 267px */
-    width: clamp(16.688rem, 15.2773rem + 6.0189vw, 22.5rem);
     /* 246px - 182px */
     height: clamp(11.375rem, 10.4041rem + 4.1424vw, 15.375rem);
     border-radius: 16px;
@@ -563,8 +563,8 @@
 
 .service-area__card h5 {
     text-wrap-style: balance;
-    /* 36px 40px 36px 16px - 26px 16px 26px 16px*/
-    padding: clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1rem, 0.6359rem + 1.5534vw, 2.5rem) clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) 16px;
+    /* 36px 40px 36px 26px - 26px 16px 26px 16px*/
+    padding: clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1rem, 0.6359rem + 1.5534vw, 2.5rem) clamp(1.625rem, 1.4733rem + 0.6472vw, 2.25rem) clamp(1rem, 0.8483rem + 0.6472vw, 1.625rem);
 }
 
 .count-areas {
@@ -741,8 +741,6 @@
 
 .career-card--error .career-card__info,
 .career-card--success .career-card__info {
-    /* 56px 0 56px 56px - 36px 0 36px 26px */
-    padding: clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) 0 clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
     max-width: 70%;
 }
 
@@ -758,18 +756,17 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    max-height: 360px;
-    max-width: 530px;
-    width: 40%;
+    max-width: 660px;
+    width: 60%;
 }
 
 .career-card--success .career-card-background {
     position: absolute;
     right: 1%;
     bottom: 0;
-    width: 25%;
-    min-width: 200px;
-    max-width: 400px;
+    width: 36%;
+    min-width: 400px;
+
 }
 
 .career-card__info {
@@ -898,36 +895,6 @@
         margin-right: 0;
     }
 
-    .career-card--success .career-card-background {
-        position: relative;
-        width: auto;
-        min-width: auto;
-        max-width: 320px;
-        width: 80%;
-        align-self: center;
-    }
-
-    .career-card--error .career-card-background {
-        position: relative;
-        max-width: none;
-        max-height: none;
-        width: 100%;
-    }
-
-    .career-card--error .career-card__info,
-    .career-card--success .career-card__info {
-        max-width: none;
-        width: 100%;
-        /* 56px 56px 0 56px - 36px 26px 0 26px */
-        padding: clamp(2.25rem, 1.9466rem + 1.2945vw, 3.5rem) clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem) 0 clamp(1.625rem, 1.1699rem + 1.9417vw, 3.5rem);
-    }
-
-    .career-card--error,
-    .career-card--success {
-        flex-direction: column;
-
-    }
-
     .map-description {
         position: static;
         margin: clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem) 0 clamp(1.625rem, -0.0437rem + 7.1197vw, 8.5rem);
@@ -971,8 +938,6 @@
         gap: 0;
     }
 
-
-
     .competencies-card__info {
         display: contents;
     }
@@ -993,6 +958,48 @@
 
     .career-card__title p {
         max-width: none;
+    }
+
+    .career-card-wrapper,
+    .career-card-wrapper--error,
+    .career-card-wrapper--success {
+        height: min-content;
+    }
+
+    .career-card__info {
+        justify-content: flex-start;
+    }
+
+    .career-card--error .career-card__info,
+    .career-card--success .career-card__info {
+        max-width: none;
+        width: 100%;
+    }
+
+    .career-card--success .career-card-background {
+        position: relative;
+        min-width: auto;
+        max-width: 420px;
+        width: 80%;
+        align-self: center;
+        margin-bottom: clamp(-2.25rem, -1.9466rem - 1.2945vw, -3.5rem);
+    }
+
+    .career-card--error .career-card-background {
+        position: relative;
+        max-width: none;
+        max-height: none;
+        margin-bottom: clamp(-2.25rem, -1.9466rem - 1.2945vw, -3.5rem);
+        margin-right: clamp(-2.25rem, -1.9466rem - 1.2945vw, -3.5rem);
+        align-self: flex-end;
+        min-width: 300px;
+        width: 100%;
+        max-width: 660px;
+    }
+
+    .career-card--error,
+    .career-card--success {
+        flex-direction: column;
     }
 }
 
