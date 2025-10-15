@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		// Показать индикатор загрузки на кнопке
 		const originalText = sendBtn.innerHTML
-		sendBtn.innerHTML = '<div class="loader"></div>'
+		sendBtn.innerHTML = '<div class="loader--white"></div>'
 		sendBtn.disabled = true
 
 		try {

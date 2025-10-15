@@ -103,6 +103,17 @@
     animation: spin 1s linear infinite;
 }
 
+.loader--white {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(201, 201, 201, 0.644);
+    border-top: 2px solid var(--color-white);
+    border-left: 2px solid var(--color-white);
+    border-bottom: 2px solid var(--color-white);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
 .file-upload-error {
     position: absolute;
     left: 8px;
